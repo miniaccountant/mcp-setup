@@ -6,7 +6,9 @@ setup, no API keys — the server is remote and protected by OAuth 2.1, so you s
 in once with your Mini Accountant account and your assistant acts on your behalf.
 
 - **Server:** `mini-accountant`
-- **Transport:** streamable HTTP
+- **Transport:** streamable HTTP, stateless (no session to keep)
+- **Protocol:** MCP 2026-07-28, and 2025-11-25 / 2025-06-18 / 2025-03-26 for
+  clients that have not moved yet
 - **URL:** `https://mcp.miniaccountant.app/v1beta`
 - **Auth:** OAuth 2.1 / OIDC (Authorization Code + PKCE) — you'll be prompted to sign in.
 - **Sign-in required:** yes. The server is user-scoped, so there is a sign-in
@@ -34,6 +36,10 @@ Once connected, the assistant can:
 
 Guided **skills** and **prompts** (e.g. "create an invoice") are also exposed so
 the assistant discovers the right workflow automatically.
+
+In clients that support **MCP Apps** (interactive views in the conversation),
+an invoice the assistant looks up shows as an invoice card, and the payments
+for a period as a revenue chart. Other clients get the same data as text.
 
 ### Ask it things like
 
@@ -135,7 +141,12 @@ endpoint. Use the client's HTTP-server form:
 The server implements OAuth 2.1 / OpenID Connect with:
 
 - Authorization Code grant + **PKCE (S256)**, refresh tokens.
-- Dynamic Client Registration (RFC 7591) — clients register automatically.
+- Client registration without a prior relationship, either way:
+  - **Client ID Metadata Documents** (`client_id_metadata_document_supported`):
+    the client's `client_id` is the https URL of its metadata document. The
+    consent screen shows the client's name next to that URL's host, and asks
+    again if the client's redirect URIs change.
+  - **Dynamic Client Registration** (RFC 7591) — clients register automatically.
 - Discovery documents:
   - `https://mcp.miniaccountant.app/.well-known/oauth-authorization-server`
   - `https://mcp.miniaccountant.app/.well-known/oauth-protected-resource`
