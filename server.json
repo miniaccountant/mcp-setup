@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.miniaccountant/mini-accountant",
   "title": "Mini Accountant",
-  "description": "Invoicing, expenses, accounting analytics. OAuth 2.1 dynamic client registration, no API key.",
-  "version": "1.0.1",
+  "description": "Invoicing, expenses, accounting analytics, with invoice and revenue views. OAuth 2.1, no API key.",
+  "version": "1.1.0",
   "websiteUrl": "https://ad.miniaccountant.app",
   "icons": [
     {
@@ -34,8 +34,21 @@
         "type": "oauth2.1",
         "flow": "authorization_code+pkce",
         "dynamicClientRegistration": true,
+        "clientIdMetadataDocuments": true,
         "apiKeyRequired": false,
-        "note": "User-scoped. Clients discover the endpoints via /.well-known/oauth-protected-resource; there is no API key and no anonymous access."
+        "note": "User-scoped. Clients discover the endpoints via /.well-known/oauth-protected-resource and register with a Client ID Metadata Document (client_id_metadata_document_supported) or dynamic client registration; there is no API key and no anonymous access."
+      },
+      "protocol": {
+        "versions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26"
+        ],
+        "sessions": false,
+        "extensions": [
+          "io.modelcontextprotocol/ui"
+        ]
       }
     }
   }
