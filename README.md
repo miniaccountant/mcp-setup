@@ -13,10 +13,10 @@ in once with your Mini Accountant account and your assistant acts on your behalf
 - **Auth:** OAuth 2.1 / OIDC (Authorization Code + PKCE) — you'll be prompted to sign in.
 - **Sign-in required:** yes. The server is user-scoped, so there is a sign-in
   step and no anonymous access. It needs a Mini Accountant account, and every
-  feature is free on iPhone, iPad, Android and the web. The optional Pro
-  subscription removes the "Powered by Mini Accountant" line from invoices and
-  reports; it does not unlock anything, so nothing the assistant can do here is
-  behind it.
+  feature is free on iPhone, iPad, Android and the web, with 100 MB for your
+  files. The optional Pro subscription removes the "Powered by Mini Accountant"
+  line from invoices and reports, raises file storage to 1 GB and gives the
+  in-app AI assistant higher limits. No feature is locked behind it.
 - **Built for:** freelancers and small businesses, including ones billing in
   more than one currency.
 
